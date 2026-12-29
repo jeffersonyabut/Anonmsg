@@ -77,12 +77,51 @@ const tourTitle = document.getElementById("tour-title");
 const tourDescription = document.getElementById("tour-description");
 const tourProgress = [...document.querySelectorAll(".tour-progress span")];
 const tourSteps = [
-  { title: "Start with a name.", description: "Use your name or a nickname you’d like me to call you." },
-  { title: "Say what’s on your mind.", description: "Write a note, a thought, or a tiny confession. You can share up to 2,000 characters." },
-  { title: "Send it my way.", description: "Your name and note go straight to me. You’ll see a confirmation when it’s sent." },
+  { title: "Start with a name.", description: "Use your name or a nickname you’d like me to call you.", target: "tour-name" },
+  { title: "Say what’s on your mind.", description: "Write a note, a thought, or a tiny confession. You can share up to 2,000 characters.", target: "tour-message" },
+  { title: "Send it my way.", description: "Your name and note go straight to me. You’ll see a confirmation when it’s sent.", target: "tour-send" },
 ];
 let tourStep = 0;
 let previousFocus = null;
+const tourCard = document.querySelector(".tour-card");
+
+function positionTourCard() {
+  if (tour.hidden) return;
+  const step = tourSteps[tourStep];
+  const target = document.getElementById(step.target);
+  if (!target) return;
+
+  const targetRect = target.getBoundingClientRect();
+  const cardRect = tourCard.getBoundingClientRect();
+  const inset = 16;
+  const left = Math.min(
+    Math.max(targetRect.left + targetRect.width / 2 - cardRect.width / 2, inset),
+    window.innerWidth - cardRect.width - inset,
+  );
+  let top = targetRect.bottom + 14;
+  let pointer = "up";
+
+  if (top + cardRect.height > window.innerHeight - inset) {
+    top = targetRect.top - cardRect.height - 14;
+    pointer = "down";
+  }
+
+  tourCard.dataset.pointer = pointer;
+  tourCard.style.left = `${left}px`;
+  tourCard.style.top = `${Math.max(inset, top)}px`;
+  tourCard.style.setProperty(
+    "--pointer-x",
+    `${Math.min(Math.max(targetRect.left + targetRect.width / 2 - left, 20), cardRect.width - 20)}px`,
+  );
+}
+
+function focusTourTarget() {
+  document.querySelectorAll(".tour-target").forEach((element) => element.classList.remove("tour-target"));
+  const target = document.getElementById(tourSteps[tourStep].target);
+  target?.classList.add("tour-target");
+  target?.scrollIntoView({ block: "center" });
+  window.requestAnimationFrame(positionTourCard);
+}
 
 function renderTourStep() {
   const step = tourSteps[tourStep];
@@ -91,18 +130,20 @@ function renderTourStep() {
   tourProgress.forEach((item, index) => item.classList.toggle("active", index <= tourStep));
   const nextLabel = tourStep === tourSteps.length - 1 ? "Got it" : "Next";
   document.querySelector("#next-tour").innerHTML = `${nextLabel} <span aria-hidden="true">${tourStep === tourSteps.length - 1 ? "✓" : "→"}</span>`;
+  focusTourTarget();
 }
 
 function openTour() {
   previousFocus = document.activeElement;
   tourStep = 0;
-  renderTourStep();
   tour.hidden = false;
+  renderTourStep();
   document.getElementById("tour-close").focus();
 }
 
 function closeTour() {
   tour.hidden = true;
+  document.querySelectorAll(".tour-target").forEach((element) => element.classList.remove("tour-target"));
   if (previousFocus instanceof HTMLElement) previousFocus.focus();
 }
 
@@ -117,6 +158,8 @@ document.getElementById("next-tour").addEventListener("click", () => {
     closeTour();
   }
 });
+window.addEventListener("resize", positionTourCard);
+window.addEventListener("scroll", positionTourCard, { passive: true });
 tour.addEventListener("click", (event) => {
   if (event.target === tour) closeTour();
 });
