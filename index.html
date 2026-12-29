@@ -1,85 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="description" content="Leave a little note for prizzajeff." />
+    <title>A note for prizzajeff</title>
     <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
   </head>
   <body>
-    <div class="loading">
-      <div class="loader"></div>
-    </div>
-    <div class="title">
-      <h1 style="font-family: Achafita; letter-spacing: 5px" class="mystery">
-        Mystery note
-      </h1>
+    <div class="page-shell">
+      <header class="topbar">
+        <button class="tour-link" id="start-tour" type="button"><span class="tour-link-icon" aria-hidden="true">✳</span> How it works <span class="tour-link-arrow" aria-hidden="true">↗</span></button>
+      </header>
+
+      <main id="home">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow">A little space to say something</div>
+          <h1 id="page-title">Some things are<br /><span>better left unsent.</span></h1>
+          <p class="intro-copy">Except this one. Leave a note, a thought, or a tiny confession.<br class="desktop-break" /> It’ll find its way to me, quietly.</p>
+        </section>
+
+        <section class="composer-card" aria-label="Write a message">
+          <div class="card-heading">
+            <div class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7.3L19.25 8.7v11.05a1.5 1.5 0 0 1-1.5 1.5H7a2.25 2.25 0 0 1-2.25-2.25V6A2.25 2.25 0 0 1 7 3.75Z"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h7"/></svg>
+            </div>
+            <div><h2>Your note</h2><p>Take your time. I’m listening.</p></div>
+            <span class="private-tag"><span aria-hidden="true">✳</span> PRIVATE</span>
+          </div>
+
+          <form id="message-form" novalidate>
+            <div class="form-trap" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field-group" id="tour-name">
+              <label for="name">Your name <span>or a nickname</span></label>
+              <input type="text" name="name" id="name" placeholder="What should I call you?" maxlength="80" autocomplete="name" required />
+            </div>
+            <div class="field-group" id="tour-message">
+              <label for="message">Your message</label>
+              <textarea name="message" id="message" placeholder="Let it out…" maxlength="2000" required></textarea>
+              <div class="field-meta"><span>Be as honest as you like.</span><span id="char-count">0 / 2000</span></div>
+            </div>
+            <div class="form-footer" id="tour-send">
+              <p class="privacy-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Only your note and name will be shared.</p>
+              <button class="send-button" type="submit"><span class="button-label">Send my note</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <p class="signoff">A mystery note</p>
+      </main>
+
+      <footer class="site-footer"><span>© 2026 prizzajeff</span><span>Somewhere on the internet, just for you.</span></footer>
     </div>
 
-    <div class="jeff">
-      <form
-        onsubmit="sendMessage(event)"
-        style="
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          align-items: center;
-        "
-      >
-        <textarea
-          name="from"
-          placeholder="from "
-          id="name"
-          style="height: 25px"
-          autofocus
-        ></textarea>
-        <textarea name="message" placeholder="message" id="message"></textarea>
-        <button
-          type="submit"
-          style="
-            margin-top: 16px;
-            border: none;
-            background-color: #007bff;
-            color: #f8f8ff;
-            min-width: 44px;
-            min-height: 44px;
-            font-size: 16px;
-            padding: 8px 16px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-          "
-        >
-          Send
-        </button>
-      </form>
-      <p style="font-size: 12px; margin-top: 16px; width: 60%">
-        This message will be sent directly to my gmail. Only your message and
-        subname will be included. Made with love < 3
-      </p>
+    <div class="tour-backdrop" id="tour" hidden>
+      <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description">
+        <div class="tour-top"><span class="tour-kicker">A QUICK NOTE</span><button class="tour-close" id="tour-close" type="button" aria-label="Close tour">×</button></div>
+        <div class="tour-progress" aria-label="Tour progress"><span class="active"></span><span></span><span></span></div>
+        <h2 id="tour-title"></h2><p id="tour-description"></p>
+        <div class="tour-actions"><button class="skip-tour" id="skip-tour" type="button">Skip tour</button><button class="next-tour" id="next-tour" type="button">Next <span aria-hidden="true">→</span></button></div>
+      </section>
     </div>
-
-    <footer>
-      <p
-        style="
-          color: #f8f8ff;
-          font-family: Helvetica;
-          letter-spacing: 1px;
-          font-size: 14px;
-        "
-      >
-        prizzajeff
-      </p>
-      <p
-        style="
-          color: #f8f8ff;
-          font-family: Helvetica;
-          letter-spacing: 1px;
-          font-size: 14px;
-        "
-      >
-        09/13/2025
-      </p>
-    </footer>
     <script src="index.js"></script>
   </body>
 </html>
